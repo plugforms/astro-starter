@@ -1,0 +1,16 @@
+{
+  "name": "astro-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Astro static-site starter wired to PlugForms, a free drop-in lead-form backend.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "mcp": "npx -y @plugforms/mcp"
+  },
+  "dependencies": {
+    "astro": "^4.0.0"
+  }
+}

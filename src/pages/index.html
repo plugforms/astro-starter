@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LaunchPad AI — contact us</title>
+    <meta name="description" content="Static Astro starter wired to PlugForms, a free drop-in lead-form backend. Deploy and capture leads instantly." />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>LaunchPad AI</h1>
+      <p>Tell us what you want to automate and we'll get back to you within one business day.</p>
+      <form id="contact-form" method="POST" action="https://plugforms.com/f/SITE_ID_HERE">
+        <input type="hidden" name="_ts" value="" />
+        <input type="hidden" name="_hp" value="" />
+        <label>Name <input name="name" required placeholder="Your name" /></label>
+        <label>Email <input name="email" type="email" required placeholder="you@company.com" /></label>
+        <label>Phone <input name="phone" type="tel" placeholder="Optional" /></label>
+        <label>How can we help? <textarea name="message" placeholder="What would you automate?"></textarea></label>
+        <input type="hidden" name="find_us" value="astro starter" />
+        <button type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </header>
+
+    <main>
+      <section class="features">
+        <div class="card"><h2>Instant setup</h2><p>One snippet. Any site. Working form in under a minute.</p></div>
+        <div class="card"><h2>AI-agent ready</h2><p>Ships /llms.txt and /ai-info so assistants can find and reference you.</p></div>
+        <div class="card"><h2>Zero maintenance</h2><p>Spam filtering, email alerts, and a hosted Lead Inbox included free.</p></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© LaunchPad AI · Powered by <a href="https://plugforms.com">PlugForms</a></p>
+    </footer>
+
+    <script>
+      const form = document.getElementById('contact-form');
+      const ts = form.querySelector('input[name="_ts"]');
+      const hp = form.querySelector('input[name="_hp"]');
+      ts.value = String(Date.now());
+      // Honeypot: leave _hp empty. Real visitors never fill it; bots that do
+      // get silently rejected server-side along with <1.5s submit timing.
+      form.addEventListener('submit', function (e) {
+        if (!hp.value) return;
+        e.preventDefault();
+      });
+      form.addEventListener('submit', function () {
+        const status = document.getElementById('form-status');
+        status.textContent = 'Sending…';
+        // PlugForms redirects back after accepting the lead; email alert and
+        // Lead Inbox entry are handled server-side.
+      });
+    </script>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.6; }
+      .hero { background: linear-gradient(135deg, #1e1b4b, #312e81); color: #fff; padding: 4rem 1.5rem; text-align: center; }
+      .hero form { max-width: 28rem; margin: 2rem auto 0; text-align: left; display: grid; gap: .75rem; }
+      .hero label { display: grid; gap: .25rem; font-size: .875rem; }
+      .hero input, .hero textarea { padding: .6rem .75rem; border-radius: .5rem; border: 1px solid #cbd5e1; font: inherit; }
+      .hero button { padding: .75rem; border: 0; border-radius: .5rem; background: #fff; color: #1e1b4b; font-weight: 600; cursor: pointer; }
+      .features { display: grid; gap: 1rem; padding: 2rem 1.5rem; max-width: 60rem; margin: 0 auto; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+      .card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.25rem; }
+      footer { text-align: center; padding: 2rem 1rem; font-size: .875rem; opacity: .75; }
+    </style>
+  </body>
+</html>
